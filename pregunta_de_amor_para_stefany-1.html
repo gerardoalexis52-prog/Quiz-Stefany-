@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pregunta para Stefany</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      background: #ffe6f2;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #d63384;
+    }
+    .btn {
+      padding: 1rem 2rem;
+      margin: 0.5rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.2s;
+    }
+    .btn-si { background: #ff9ed1; }
+    .btn-obvio { background: #ffb3e6; }
+    .btn-no {
+      background: #ffc2d1;
+      position: absolute;
+    }
+
+    @keyframes floatHearts {
+      0% {transform: translateY(0) scale(0.8); opacity: 1;}
+      100% {transform: translateY(-200px) scale(1.2); opacity: 0;}
+    }
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      animation: floatHearts 4s linear forwards;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="carta" style="max-width: 450px; background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+    <h2 style="color:#d63384;">Para: Stefany Michelle 💌</h2>
+    <p style="font-size:1.1rem; line-height:1.5;">Desde que llegaste a mi vida, todo tiene más sentido, más color, más magia. Hoy quiero decirte algo especial…</p>
+    <button onclick="mostrarPregunta()" class="btn btn-si" style="margin-top:15px;">Abrir carta ❤️</button>
+  </div>
+
+  <div id="pregunta" style="display:none;">
+    <h1>Stefany Michelle Miranda Pérez, ¿puedo ser tu novio? 💖</h1>
+    <button class="btn btn-si" onclick="aceptar()">Sí</button>
+    <button class="btn btn-obvio" onclick="aceptar()">Obvio</button>
+    <button class="btn btn-no" onmouseover="moverBoton()">No</button>
+  </div>
+
+  <script>
+    function crearCorazon() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+
+    function lanzarCorazones() {
+      for (let i = 0; i < 12; i++) {
+        setTimeout(crearCorazon, i * 200);
+      }
+    }
+
+    function mostrarPregunta() {
+      document.getElementById('carta').style.display = 'none';
+      document.getElementById('pregunta').style.display = 'flex';
+      document.getElementById('pregunta').style.flexDirection = 'column';
+      document.getElementById('pregunta').style.alignItems = 'center';
+      lanzarCorazones();
+    }
+
+    function moverBoton() {
+      const btn = document.querySelector('.btn-no');
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+    }
+
+    function aceptar() {
+      alert(`Stefany Michelle, con tu “sí” acabas de encender algo hermoso en mi vida.
+
+No quiero un amor a medias, ni algo pasajero… quiero algo verdadero contigo.
+
+Quiero ser tu compañero, tu lugar seguro, tu motivo para sonreír y la persona que siempre te recuerde lo valiosa que eres.
+
+Te advierto: pienso quererte con fuerza, con entrega y con todas mis ganas.
+
+Y si tú me dejas… este será solo el inicio de una historia increíble juntos ❤️`);
+    }
+  </script>
+</body>
+</html>
